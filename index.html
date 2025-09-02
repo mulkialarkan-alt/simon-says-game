@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simon Says Game</title>
+  <style>
+    body {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #222;
+    }
+    .btn {
+      width: 150px;
+      height: 150px;
+      margin: 10px;
+      border-radius: 15px;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .btn:hover {
+      opacity: 1;
+    }
+    #green { background: green; }
+    #red { background: red; }
+    #yellow { background: gold; }
+    #blue { background: blue; }
+    #status {
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="green" class="btn"></div>
+  <div id="red" class="btn"></div>
+  <div id="yellow" class="btn"></div>
+  <div id="blue" class="btn"></div>
+  <div id="status">click button for play!</div>
+
+  <script>
+    const colors = ["green", "red", "yellow", "blue"];
+    let currentCommand = "";
+    let simonSays = false;
+    let score = 0;
+
+    const statusText = document.getElementById("status");
+
+    function newCommand() {
+      // random warna
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      // random true/false untuk "Simon says"
+      simonSays = Math.random() < 0.5;
+      currentCommand = color;
+
+      if (simonSays) {
+        statusText.textContent = "Simon says: press " + color.toUpperCase();
+      } else {
+        statusText.textContent = "press " + color.toUpperCase();
+      }
+    }
+
+    function gameOver() {
+      statusText.textContent = "Game Over! Score: " + score + " | click any button for play!";
+      score = 0;
+      currentCommand = "";
+    }
+
+    // event klik tombol
+    colors.forEach(color => {
+      document.getElementById(color).addEventListener("click", () => {
+        if (currentCommand === "") {
+          newCommand();
+          return;
+        }
+
+        if (simonSays) {
+          if (color === currentCommand) {
+            score++;
+            statusText.textContent = "Nice! Score: " + score;
+            setTimeout(newCommand, 1000);
+          } else {
+            gameOver();
+          }
+        } else {
+          if (color === currentCommand) {
+            gameOver(); // salah! tidak ada "Simon says"
+          } else {
+            score++;
+            statusText.textContent = "Good! Score: " + score;
+            setTimeout(newCommand, 1000);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
